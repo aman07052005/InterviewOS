@@ -1,0 +1,5 @@
+const mongoose=require('mongoose')
+const question=new mongoose.Schema({question:{type:String,required:true,maxlength:350},purpose:{type:String,required:true,maxlength:200},evidence:{type:String,required:true,maxlength:350}},{_id:false})
+const schema=new mongoose.Schema({user:{type:mongoose.Schema.Types.ObjectId,required:true,index:true},title:{type:String,required:true,maxlength:100},description:{type:String,required:true,maxlength:2000},mode:{type:String,enum:['technical','behavioral','mixed'],required:true},minutes:{type:Number,min:15,max:90,required:true},questions:{type:[question],validate:v=>v.length>=1&&v.length<=8}},{timestamps:true})
+schema.index({user:1,updatedAt:-1})
+module.exports=mongoose.model('RecruiterKit',schema)
