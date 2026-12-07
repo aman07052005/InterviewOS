@@ -1,231 +1,822 @@
-﻿<!-- INTERVIEWOS-DOCS -->
 
-# InterviewOS - AI Career Intelligence Platform
+<div align="center">
 
-An AI-powered interview preparation and recruitment planning platform built with self-hosted language models, adaptive interviews, hybrid RAG and persistent learning analytics.
+# InterviewOS
+
+### AI-Powered Interview Intelligence & Recruitment Platform
+
+Transform resumes and job descriptions into personalized interview preparation,
+adaptive practice sessions, intelligent learning roadmaps and structured recruiter interview kits.
+
+![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-22-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Ollama](https://img.shields.io/badge/Ollama-Local_Inference-black?style=for-the-badge)
+![Qwen](https://img.shields.io/badge/Qwen2.5-3B-8B5CF6?style=for-the-badge)
+![RAG](https://img.shields.io/badge/RAG-Hybrid_Retrieval-FF6B35?style=for-the-badge)
+
+**Full-Stack Engineering · Generative AI · Semantic Search · Adaptive Learning**
+
+</div>
+
+---
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Problem Statement](#problem-statement)
+- [Key Features](#key-features)
+- [System Architecture](#system-architecture)
+- [AI Intelligence Engine](#ai-intelligence-engine)
+- [Hybrid RAG Architecture](#hybrid-rag-architecture)
+- [Adaptive Interview Engine](#adaptive-interview-engine)
+- [Recruiter Workspace](#recruiter-workspace)
+- [Technology Stack](#technology-stack)
+- [Project Structure](#project-structure)
+- [API Reference](#api-reference)
+- [Installation and Setup](#installation-and-setup)
+- [Engineering Optimizations](#engineering-optimizations)
+- [Security and Privacy](#security-and-privacy)
+- [Limitations](#limitations)
+- [Future Improvements](#future-improvements)
+- [Author](#author)
+
+---
+
+## Overview
+
+InterviewOS is a full-stack AI-powered interview preparation and recruitment
+planning platform designed to bridge the gap between a candidate's existing
+skills and the requirements of a target job role.
+
+Unlike conventional interview preparation platforms that rely primarily on
+static question banks, InterviewOS combines contextual AI generation,
+retrieval-augmented generation, adaptive interview simulations and persistent
+learning analytics.
+
+The platform integrates two pretrained AI models:
+
+- **Qwen2.5 3B** for contextual content generation and interview feedback.
+- **Nomic Embed Text** for semantic search and technical knowledge retrieval.
+
+Both models are served through Ollama inside a dedicated Docker container,
+eliminating the current implementation's dependency on external LLM APIs.
+
+InterviewOS also provides a dedicated recruiter workspace for generating,
+customizing and managing structured interview kits.
+
+---
+
+## Problem Statement
+
+Traditional interview preparation often suffers from several limitations:
+
+- Generic interview questions that do not reflect individual candidate profiles.
+- Limited personalization according to specific job requirements.
+- Lack of adaptive feedback during interview practice.
+- Difficulty identifying technical knowledge gaps.
+- Fragmented preparation resources.
+- Time-consuming interview planning for recruiters.
+
+InterviewOS addresses these challenges by combining full-stack software
+engineering with generative AI and information retrieval techniques.
+
+The objective is to provide a contextual, interactive and structured
+preparation experience while supporting human-led recruitment planning.
+
+---
 
 ## Key Features
 
-- AI-powered resume and job description analysis
-- Contextual interview question generation
-- Adaptive AI interview simulator
-- Personalized feedback and learning roadmaps
-- Persistent interview history and analytics
-- Hybrid semantic and keyword research retrieval
-- Recruiter interview kit generation
-- PDF and DOCX resume processing
-- PDF report generation
-- JWT-based authentication
-- Dockerized deployment
+### 1. Personalized Interview Preparation
+
+- Resume analysis using automated document processing.
+- Job-description and candidate-profile analysis.
+- Personalized technical and behavioral interview questions.
+- Suggested model answers and discussion guidance.
+- Keyword-based skill-gap identification.
+- Structured preparation roadmaps.
+
+### 2. Self-Hosted Generative AI
+
+- Qwen2.5 3B language model.
+- Local inference through Ollama.
+- Configurable context windows and generation limits.
+- Structured JSON response generation.
+- Application-level output validation.
+- Rule-based fallback when inference is unavailable.
+
+### 3. Progressive AI Generation
+
+Instead of blocking the entire interface while waiting for the LLM,
+InterviewOS initially generates a rule-based preparation report.
+
+Users can subsequently request contextual AI enrichment.
+
+This approach provides:
+
+- Immediate access to initial preparation content.
+- Independent contextual generation.
+- Saved AI-enriched reports.
+- Failure recovery and retry support.
+- Reduced unnecessary duplicate generation requests.
+
+### 4. Hybrid Retrieval-Augmented Generation
+
+InterviewOS combines semantic and lexical retrieval to identify
+relevant technical knowledge before AI generation.
+
+Features include:
+
+- Nomic text embeddings.
+- Cosine similarity.
+- Keyword-based relevance scoring.
+- Hybrid relevance ranking.
+- In-memory document embedding caching.
+- Curated technical references with documentation links.
+- Lexical fallback when embeddings are unavailable.
+
+### 5. Adaptive Interview Simulator
+
+- Technical and behavioral interview practice.
+- Context-aware follow-up questions.
+- AI-generated feedback on submitted answers.
+- Previous-answer context.
+- Topic rotation for broader interview coverage.
+- Persistent five-answer interview sessions.
+- Saved progress and practice history.
+
+### 6. Learning Intelligence Dashboard
+
+- Interview practice activity tracking.
+- Personalized revision suggestions.
+- Saved roadmap task completion.
+- Persistent learning progress.
+- Recent interview activity summaries.
+
+### 7. Recruiter Workspace
+
+- Role-specific interview kit generation.
+- Job requirement analysis.
+- Technical and behavioral question drafting.
+- Editable questions and discussion criteria.
+- Manual interview kit creation.
+- Saved interview kits.
+- Copy and browser-based PDF printing.
+
+### 8. Authentication and Document Processing
+
+- JWT-based authentication.
+- bcrypt password hashing.
+- Protected application routes.
+- Token blacklisting during logout.
+- PDF and DOCX resume processing.
+- Resume PDF generation using PDFKit.
+
+---
 
 ## System Architecture
+
+InterviewOS uses a containerized client-server architecture with
+independent AI inference services.
 
 ```mermaid
 flowchart TD
     U[Student / Recruiter] --> F[React Frontend]
-    F --> B[Express REST API]
-    B --> A[JWT Authentication]
-    B --> M[(MongoDB Atlas)]
-    B --> D[Document Processing]
-    B --> I[AI Intelligence Engine]
-    I --> R[Hybrid RAG]
-    I --> O[Ollama Server]
-    R --> E[Nomic Embeddings]
-    O --> Q[Qwen2.5 3B]
-    E --> O
+
+    subgraph Application[Application Container]
+        F --> API[Express REST API]
+        API --> AUTH[Authentication Middleware]
+        AUTH --> CTRL[Controllers]
+        CTRL --> SERV[Application Services]
+
+        SERV --> DOC[Document Processing]
+        SERV --> AI[AI Intelligence Engine]
+        SERV --> RAG[Hybrid Retrieval Engine]
+        SERV --> ADAPT[Adaptive Interview Engine]
+        SERV --> LEARN[Learning Intelligence]
+        SERV --> REC[Recruiter Workspace]
+    end
+
+    SERV --> DB[(MongoDB Atlas)]
+
+    subgraph Ollama[Private AI Container]
+        Q[Qwen2.5 3B]
+        N[Nomic Embed Text]
+    end
+
+    AI --> Q
+    ADAPT --> Q
+    REC --> Q
+    RAG --> N
+    RAG --> KB[Curated Technical Knowledge Base]
+
+    VOL[(Persistent Model Volume)] --- Ollama
 ```
 
-## Technology Stack
+### Architectural Responsibilities
 
-| Layer | Technology |
+| Component | Responsibility |
 |---|---|
-| Frontend | React, Vite, CSS |
-| Backend | Node.js, Express |
-| Database | MongoDB Atlas |
-| Authentication | JWT |
-| Language Model | Qwen2.5 3B |
-| Embeddings | Nomic Embed Text |
-| AI Inference | Ollama |
-| Retrieval | Hybrid RAG, Cosine Similarity |
-| Infrastructure | Docker |
-| Document Processing | PDF-Parse, Mammoth, PDFKit |
+| React Frontend | User interface and interactive dashboards |
+| Express API | Request handling and application orchestration |
+| Authentication Middleware | JWT verification and access control |
+| Intelligence Engine | Contextual preparation generation |
+| Research Engine | Semantic and lexical knowledge retrieval |
+| Adaptive Engine | Interview sessions and contextual feedback |
+| Learning Engine | Practice analytics and roadmap progress |
+| Recruiter Engine | Interview kit generation and management |
+| MongoDB | Persistent application data |
+| Ollama | AI model loading and inference |
+| Docker | Reproducible runtime environments |
 
-## Engineering Highlights
+The frontend is compiled during the Docker build and served through
+Express, allowing the application and REST API to operate through
+a single origin.
 
-- Self-hosted AI inference without paid LLM APIs
-- Progressive AI generation
-- Structured AI responses
-- Semantic retrieval with embedding caching
-- Persistent conversational state
-- Private container networking
-- Multi-stage Docker builds
-- Non-root container execution
-- Inference failure recovery
-
-## Performance and Optimization
-
-| Metric | Result |
-|---|---|
-| Optimized Docker image | 536 MB |
-| Frontend npm audit vulnerabilities | 0 |
-| Backend npm audit vulnerabilities | 0 |
-| Unnecessary backend packages removed | 124 |
-| Generative model size | 1.9 GB |
-| Embedding model size | 274 MB |
-
-## Responsible AI
-
-AI-generated feedback is intended for educational purposes.
-Recruiter interview kits support human evaluation rather
-than automated hiring decisions.
-
-Research retrieval uses a curated technical knowledge base.
-
-## Deployment Status
-
-- Local Docker deployment: Operational
-- MongoDB Atlas connectivity: Verified
-- Local AI inference: Verified
-- Cloud deployment: In progress
+The application communicates with Ollama through a private Docker network.
 
 ---
 
-## Original Project Documentation
+## AI Intelligence Engine
 
-# AI Interview Preparation Platform
+The AI intelligence engine transforms candidate information into
+structured interview preparation content.
 
-An AI-powered interview preparation application that analyzes a candidate's resume, profile description, and target job description to generate a tailored interview preparation report.
+### Generation Workflow
 
-## Features
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant F as React Frontend
+    participant B as Express Backend
+    participant D as MongoDB
+    participant O as Ollama
 
-- User registration and login with JWT-based authentication
-- Resume upload for profile context
-- AI-generated interview reports using Google's Gemini API
-- Technical and behavioral interview questions with suggested answers
-- Skill-gap analysis with severity levels
-- Day-wise interview preparation plan
-- PDF generation for generated resume/report content
+    U->>F: Upload resume and job description
+    F->>B: Submit candidate information
+    B->>B: Extract and process resume text
+    B->>B: Generate rule-based preparation report
+    B->>D: Save initial report
+    B-->>F: Display initial preparation
 
-## Tech Stack
+    U->>F: Request contextual AI generation
+    F->>B: Start AI enrichment
+    B->>O: Retrieve relevant embeddings
+    O-->>B: Return embedding vectors
+    B->>B: Rank technical references
+    B->>O: Send contextual prompt
+    O-->>B: Return structured AI response
+    B->>B: Parse and validate output
+    B->>D: Save enriched report
+    B-->>F: Display personalized content
+```
 
-**Frontend**
-- React 19
-- Vite
-- React Router
-- Sass
-- Axios
+### Model Configuration
 
-**Backend**
-- Node.js
-- Express 5
-- MongoDB and Mongoose
-- JWT authentication and bcryptjs
-- Google GenAI SDK
-- Multer for file uploads
-- Puppeteer and pdf-parse
+| Parameter | Configuration |
+|---|---|
+| Generative Model | Qwen2.5 3B |
+| Inference Runtime | Ollama |
+| Embedding Model | Nomic Embed Text |
+| Context Window | 4096 tokens for tuned report generation |
+| Output Limit | 1200 tokens for tuned report generation |
+| Response Format | Structured JSON |
+| Error Handling | Validation, fallback and retry |
+
+The models are pretrained. InterviewOS does not train or fine-tune
+a language model.
+
+Instead, application-level intelligence is implemented through prompt
+engineering, contextual retrieval, structured response processing
+and persistent session management.
+
+---
+
+## Hybrid RAG Architecture
+
+Retrieval-Augmented Generation improves contextual generation by
+retrieving relevant information from a knowledge base before
+constructing the language model prompt.
+
+InterviewOS maintains 18 curated technical reference entries
+covering software engineering concepts.
+
+### Retrieval Pipeline
+
+```mermaid
+flowchart TD
+    Q[User Query] --> P[Query Processing]
+
+    P --> S[Semantic Search]
+    P --> K[Keyword Search]
+
+    S --> E[Nomic Embeddings]
+    E --> C[Cosine Similarity]
+
+    K --> L[Lexical Relevance]
+
+    C --> H[Hybrid Ranking]
+    L --> H
+
+    H --> T[Top Relevant References]
+    T --> PROMPT[Contextual Prompt Construction]
+    PROMPT --> LLM[Qwen2.5 Language Model]
+    LLM --> V[Output Validation]
+    V --> R[Contextual AI Response]
+```
+
+### Semantic Retrieval
+
+The embedding model converts textual information into
+high-dimensional numerical vectors.
+
+Semantically similar documents generally have similar vector
+representations, even when they do not contain exactly the same words.
+
+### Cosine Similarity
+
+Cosine similarity measures the similarity between the query vector
+and reference document vectors.
+
+$$
+\operatorname{similarity}(A,B)
+=
+\frac{A \cdot B}{\|A\|\|B\|}
+$$
+
+### Hybrid Ranking
+
+InterviewOS combines semantic similarity with normalized lexical relevance.
+
+$$
+S_{hybrid}
+=
+0.65S_{semantic}
++
+0.35S_{lexical}
+$$
+
+| Retrieval Method | Weight |
+|---|---|
+| Semantic Similarity | 65% |
+| Keyword Relevance | 35% |
+
+These weights are manually configured rather than learned through training.
+
+Relevant technical notes are selected and incorporated into contextual
+generation prompts.
+
+### Why Hybrid Retrieval?
+
+Keyword retrieval is useful for identifying exact technical terms,
+while semantic retrieval captures conceptual relationships.
+
+Combining both approaches supports more flexible contextual retrieval.
+
+For the current small knowledge base, similarity calculations are
+performed within the application rather than using a dedicated
+vector database.
+
+Document embeddings are cached in memory to reduce repeated computation.
+
+---
+
+## Adaptive Interview Engine
+
+Traditional interview simulators present predefined questions without
+considering a candidate's previous responses.
+
+InterviewOS maintains interview context and uses submitted answers
+to generate feedback and subsequent questions.
+
+```mermaid
+flowchart TD
+    A[Start Interview Session] --> Q[Present Interview Question]
+    Q --> R[Candidate Submits Answer]
+    R --> C[Retrieve Session Context]
+    C --> AI[AI Feedback Generation]
+    AI --> F[Return Feedback]
+    F --> DB[(Save Session Progress)]
+    DB --> N{Session Complete?}
+    N -->|No| NEXT[Select or Generate Next Question]
+    NEXT --> Q
+    N -->|Yes| REPORT[Practice Summary and Learning Analytics]
+```
+
+The engine supports contextual follow-ups, topic rotation and persistent
+five-answer practice sessions.
+
+AI-generated feedback is educational guidance rather than a validated
+assessment of candidate competence.
+
+---
+
+## Recruiter Workspace
+
+The recruiter workspace extends InterviewOS beyond candidate preparation
+by supporting structured interview planning.
+
+### Workflow
+
+1. Enter a role title and job requirements.
+2. Select an interview round type and duration.
+3. Generate a contextual interview kit.
+4. Review and customize questions.
+5. Edit expected discussion points.
+6. Save the interview kit.
+7. Copy or print the finalized interview guide.
+
+The workspace is account-scoped and designed to assist human interviewers.
+
+It does not implement automated candidate ranking or hiring decisions.
+
+---
+
+## Technology Stack
+
+| Category | Technology |
+|---|---|
+| Frontend | React.js, Vite |
+| Styling | CSS, Sass |
+| Routing | React Router |
+| API Communication | Axios, REST APIs |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas |
+| ODM | Mongoose |
+| Authentication | JWT, bcryptjs |
+| Generative AI | Qwen2.5 3B |
+| AI Runtime | Ollama |
+| Embedding Model | Nomic Embed Text |
+| Retrieval | Hybrid RAG |
+| Similarity Measurement | Cosine Similarity |
+| Document Upload | Multer |
+| PDF Processing | pdf-parse |
+| DOCX Processing | Mammoth |
+| PDF Generation | PDFKit |
+| Containerization | Docker |
+| Version Control | Git, GitHub |
+
+---
 
 ## Project Structure
 
 ```text
 AI-Interview-Preparation-Platform/
-â”œâ”€â”€ Backend/
-â”‚   â”œâ”€â”€ src/
-â”‚   â”‚   â”œâ”€â”€ config/
-â”‚   â”‚   â”œâ”€â”€ controllers/
-â”‚   â”‚   â”œâ”€â”€ middlewares/
-â”‚   â”‚   â”œâ”€â”€ models/
-â”‚   â”‚   â”œâ”€â”€ routes/
-â”‚   â”‚   â””â”€â”€ services/
-â”‚   â”œâ”€â”€ server.js
-â”‚   â”œâ”€â”€ package.json
-â”‚   â””â”€â”€ .env.example
-â”œâ”€â”€ Frontend/
-â”‚   â”œâ”€â”€ public/
-â”‚   â”œâ”€â”€ src/
-â”‚   â”œâ”€â”€ package.json
-â”‚   â””â”€â”€ vite.config.js
-â”œâ”€â”€ .gitignore
-â””â”€â”€ README.md
+│
+├── Backend/
+│   ├── server.js
+│   ├── package.json
+│   ├── .env.example
+│   │
+│   └── src/
+│       ├── app.js
+│       ├── config/
+│       ├── controllers/
+│       ├── middlewares/
+│       ├── models/
+│       ├── routes/
+│       │
+│       └── services/
+│           ├── intelligence.service.js
+│           ├── adaptive.service.js
+│           ├── progressive.service.js
+│           ├── research.service.js
+│           ├── learning.service.js
+│           ├── recruiter.service.js
+│           ├── demo.service.js
+│           ├── resume-parser.service.js
+│           └── resume-pdf.service.js
+│
+├── Frontend/
+│   ├── public/
+│   ├── package.json
+│   │
+│   └── src/
+│       ├── App.jsx
+│       ├── app.routes.jsx
+│       └── features/
+│           ├── auth/
+│           └── interview/
+│               ├── hooks/
+│               ├── pages/
+│               ├── services/
+│               └── style/
+│
+├── Dockerfile
+├── .dockerignore
+├── .gitignore
+└── README.md
 ```
 
-## Prerequisites
+The backend follows a modular architecture that separates request handling,
+database operations, authentication and application intelligence.
 
-- Node.js (LTS recommended)
-- npm
-- MongoDB instance (local or hosted)
-- Google GenAI API key
+---
 
-## Getting Started
+## API Reference
 
-### 1. Clone the repository
+Interview-related endpoints are mounted under `/api/interview`.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/` | Generate initial preparation report |
+| GET | `/` | Retrieve user reports |
+| GET | `/report/:interviewId` | Retrieve individual report |
+| POST | `/report/:interviewId/enrich` | Generate contextual AI content |
+| GET | `/report/:interviewId/practice` | Retrieve practice session |
+| POST | `/report/:interviewId/practice/start` | Start interview session |
+| POST | `/report/:interviewId/practice/answer` | Submit interview answer |
+| GET | `/report/:interviewId/learning` | Retrieve learning analytics |
+| PATCH | `/report/:interviewId/learning/task` | Update roadmap progress |
+| POST | `/report/:interviewId/research` | Retrieve technical references |
+| POST | `/resume/pdf/:interviewReportId` | Generate resume PDF |
+| GET | `/recruiter/kits` | Retrieve interview kits |
+| POST | `/recruiter/draft` | Generate recruiter draft |
+| POST | `/recruiter/kits` | Create interview kit |
+| PUT | `/recruiter/kits/:kitId` | Update interview kit |
+| DELETE | `/recruiter/kits/:kitId` | Delete interview kit |
+
+Authentication endpoints are mounted under `/api/auth`.
+
+Interview endpoints require authentication.
+
+---
+
+## Installation and Setup
+
+### Prerequisites
+
+- Git
+- Docker Desktop or Docker Engine
+- MongoDB instance or MongoDB Atlas
+- Sufficient disk space for the AI models
+- Sufficient available RAM for local inference
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/aman07052005/AI-Interview-Preparation-Platform.git
+
 cd AI-Interview-Preparation-Platform
 ```
 
-### 2. Configure the backend
+### 2. Configure Environment Variables
 
-```bash
-cd Backend
-npm install
-```
-
-Create a `.env` file in the `Backend` directory using `.env.example` as a reference, then set your own values:
+Create a `.env` file inside the `Backend` directory.
 
 ```env
-PORT=5000
+PORT=3000
 MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_long_random_secret
-GOOGLE_GENAI_API_KEY=your_google_genai_api_key
+JWT_SECRET=your_long_random_jwt_secret
+
+AI_MODE=ollama
+OLLAMA_URL=http://interview-llm:11434
+OLLAMA_MODEL=qwen2.5:3b
+
+RESEARCH_EMBEDDINGS=true
+OLLAMA_EMBED_MODEL=nomic-embed-text
 ```
 
-Start the backend:
+Replace placeholder values with valid credentials.
+
+Never commit real environment variables or credentials to GitHub.
+
+### 3. Create Docker Network and Volume
 
 ```bash
-npm run dev
+docker network create interviewos-net
+
+docker volume create interviewos-models
 ```
 
-### 3. Configure the frontend
+The private network enables communication between the application
+and AI containers.
 
-Open a second terminal:
+The persistent volume stores downloaded AI models.
+
+### 4. Start the Ollama Container
 
 ```bash
-cd Frontend
-npm install
-npm run dev
+docker run -d --name interview-llm --network interviewos-net -v interviewos-models:/root/.ollama ollama/ollama
 ```
 
-Vite will print the local development URL in the terminal.
+### 5. Download AI Models
 
-## Environment Variables
+```bash
+docker exec interview-llm ollama pull qwen2.5:3b
 
-| Variable | Description |
+docker exec interview-llm ollama pull nomic-embed-text
+```
+
+Verify installation:
+
+```bash
+docker exec interview-llm ollama list
+```
+
+### 6. Build the Application
+
+```bash
+docker build -t ai-interview-platform .
+```
+
+### 7. Start InterviewOS
+
+```bash
+docker run -d --name ai-interview-app --network interviewos-net --env-file Backend/.env -p 127.0.0.1:3000:3000 ai-interview-platform
+```
+
+### 8. Access the Application
+
+Open the following URL:
+
+**http://localhost:3000**
+
+Recruiter workspace:
+
+**http://localhost:3000/recruiter**
+
+### Restart an Existing Installation
+
+After starting Docker Desktop, execute:
+
+```bash
+docker start interview-llm ai-interview-app
+```
+
+### Stop the Application
+
+```bash
+docker stop ai-interview-app interview-llm
+```
+
+Stopping containers does not delete the model volume or MongoDB records.
+
+For subsequent startups, there is no need to download the models
+or rebuild the application unless the source code changes.
+
+---
+
+## Engineering Optimizations
+
+### Docker Image Optimization
+
+The application uses a multi-stage Docker build to separate frontend
+compilation from the production runtime.
+
+Optimization measures include:
+
+- Removal of obsolete Chromium and Puppeteer dependencies.
+- Replacement of browser-based PDF generation with PDFKit.
+- Removal of unused external AI SDK dependencies.
+- Installation of production backend dependencies only.
+- Node.js slim base image.
+- Non-root container execution.
+
+### Observed Engineering Results
+
+| Metric | Result |
 |---|---|
-| `PORT` | Backend server port |
-| `MONGO_URI` | MongoDB connection string |
-| `JWT_SECRET` | Secret used to sign and verify JWTs |
-| `GOOGLE_GENAI_API_KEY` | API key for Google GenAI |
+| Final Application Docker Image | 536 MB |
+| Backend Packages Removed During Final Cleanup | 124 |
+| Frontend npm Audit | 0 Reported Vulnerabilities |
+| Backend Production npm Audit | 0 Reported Vulnerabilities |
+| Qwen Model Download Size | Approximately 1.9 GB |
+| Embedding Model Download Size | Approximately 274 MB |
+| Curated Technical References | 18 |
+| Documented Interview API Endpoints | 16 |
+| Example Local Contextual Generation | Approximately 75 Seconds |
 
-Never commit your real `.env` file or API keys. Use `.env.example` for documenting required variables.
+These results were observed during local development on
+December 7, 2026.
 
-## Notes
+Performance depends on hardware, model loading and inference settings.
 
-- The backend expects MongoDB to be reachable using `MONGO_URI`.
-- AI report generation requires a valid Google GenAI API key.
-- Configure the frontend API base URL to point to your running backend if it differs from the project's current configuration.
-- Puppeteer may require additional system libraries in some Linux deployment environments.
+The application image size excludes the separate Ollama image
+and downloaded AI models.
+
+### AI Performance Optimization
+
+- Bounded generation context.
+- Controlled output token limits.
+- Cached reference embeddings.
+- Progressive preparation generation.
+- Reduced unnecessary inference requests.
+- Rule-based and lexical fallback mechanisms.
+
+---
+
+## Security and Privacy
+
+InterviewOS incorporates several application-level security measures:
+
+- JWT-based authentication.
+- bcrypt password hashing.
+- Token blacklisting during logout.
+- Authenticated API endpoints.
+- Account-scoped application records.
+- Environment-based secret management.
+- Private Docker networking.
+- Non-root application container execution.
+- Dependency vulnerability auditing.
+
+Local AI inference reduces dependence on external language model APIs.
+However, application data is persisted in MongoDB, so the entire system
+should not be considered fully offline.
+
+Use fictional or appropriately redacted candidate information
+when demonstrating the application.
+
+A clean dependency audit does not guarantee complete application security.
+Comprehensive authorization, upload safety, rate-limiting and
+production security testing remain necessary before public deployment.
+
+---
+
+## Limitations
+
+- Local CPU inference can introduce generation latency.
+- Concurrent AI requests depend on available hardware.
+- The curated knowledge base is limited in size.
+- Hybrid retrieval weights have not been formally optimized.
+- AI-generated content may contain inaccurate information.
+- Skill coverage is not a validated hiring suitability score.
+- The platform does not provide automated hiring decisions.
+- Public cloud deployment is not yet completed.
+
+---
 
 ## Future Improvements
 
-- Add automated backend and frontend tests
-- Add deployment configuration and production environment documentation
-- Improve upload validation, error handling, and API documentation
-- Add CI checks for linting and production builds
+Potential future engineering improvements include:
+
+- Cost-effective cloud AI infrastructure.
+- Dedicated vector search infrastructure for larger knowledge bases.
+- Automated integration testing and CI/CD.
+- Inference request queuing and concurrency management.
+- Retrieval quality evaluation.
+- Comprehensive production security verification.
+- Improved monitoring and observability.
+
+---
+
+## Project Status
+
+| Component | Status |
+|---|---|
+| Core Full-Stack Application | Implemented |
+| Self-Hosted AI Inference | Locally Verified |
+| Progressive AI Generation | Implemented |
+| Adaptive Interview Simulator | Locally Demonstrated |
+| Learning Intelligence | Implemented |
+| Hybrid RAG Engine | Implemented |
+| Recruiter Workspace | Locally Demonstrated |
+| Docker Containerization | Verified |
+| MongoDB Connectivity | Verified |
+| Dependency Security Audit | Completed |
+| Full Regression and Security Testing | Pending |
+| Public Cloud Deployment | Planned |
+
+---
+
+## Technical References
+
+- [React Documentation](https://react.dev/)
+- [Express.js Documentation](https://expressjs.com/)
+- [MongoDB Documentation](https://www.mongodb.com/docs/)
+- [Ollama Documentation](https://docs.ollama.com/)
+- [Qwen2.5 Model](https://ollama.com/library/qwen2.5)
+- [Nomic Embed Text](https://ollama.com/library/nomic-embed-text)
+- [Docker Documentation](https://docs.docker.com/)
+- [PDFKit Documentation](https://pdfkit.org/)
+
+---
 
 ## Author
 
-**Aman Yadav**
+### Aman Yadav
+
+B.Tech — Artificial Intelligence and Machine Learning
 
 GitHub: [@aman07052005](https://github.com/aman07052005)
 
+InterviewOS extends an earlier AI Interview Preparation Platform
+with self-hosted AI inference, hybrid retrieval, progressive generation,
+adaptive interviews, learning analytics and recruiter tools.
+
+The original project history is preserved in the repository.
+
+---
+
+<div align="center">
+
+### InterviewOS
+
+**Intelligent Preparation. Adaptive Learning. Contextual AI.**
+
+Built with React, Node.js, MongoDB, Ollama and Docker.
+
+</div>
