@@ -680,9 +680,9 @@ Interview endpoints require authentication.
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/aman07052005/AI-Interview-Preparation-Platform.git
+git clone https://github.com/aman07052005/InterviewOS.git
 
-cd AI-Interview-Preparation-Platform
+cd InterviewOS
 ```
 
 ### 2. Configure Environment Variables
