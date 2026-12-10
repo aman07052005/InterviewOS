@@ -464,7 +464,7 @@ Cosine similarity measures the similarity between the query vector
 and reference document vectors.
 
 ```math
-\operatorname{similarity}(A,B) = \frac{A \cdot B}{\|A\|\|B\|}
+\text{similarity}(A,B) = \frac{A \cdot B}{\|A\|\|B\|}
 ```
 
 
