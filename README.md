@@ -463,23 +463,19 @@ representations, even when they do not contain exactly the same words.
 Cosine similarity measures the similarity between the query vector
 and reference document vectors.
 
-$$
-\operatorname{similarity}(A,B)
-=
-\frac{A \cdot B}{\|A\|\|B\|}
-$$
+```math
+\operatorname{similarity}(A,B) = \frac{A \cdot B}{\|A\|\|B\|}
+```
+
 
 ### Hybrid Ranking
 
 InterviewOS combines semantic similarity with normalized lexical relevance.
 
-$$
-S_{hybrid}
-=
-0.65S_{semantic}
-+
-0.35S_{lexical}
-$$
+```math
+S_{\text{hybrid}} = 0.65S_{\text{semantic}} + 0.35S_{\text{lexical}}
+```
+
 
 | Retrieval Method | Weight |
 |---|---|
