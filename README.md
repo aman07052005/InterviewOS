@@ -23,6 +23,128 @@ adaptive practice sessions, intelligent learning roadmaps and structured recruit
 
 ---
 
+
+## Live Demo and Deployment Modes
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-InterviewOS-16a34a?style=for-the-badge)](https://interviewos-production-6da718c7.up.railway.app/)
+[![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge)](https://www.docker.com/)
+[![Ollama](https://img.shields.io/badge/Local_AI-Ollama-black?style=for-the-badge)](https://ollama.com/)
+
+### Access the Application
+
+- **Live Demo:** [Launch InterviewOS](https://interviewos-production-6da718c7.up.railway.app/)
+- **Full Local AI Version:** http://localhost:3000
+- **Production Health Endpoint:** [Check Application Health](https://interviewos-production-6da718c7.up.railway.app/health)
+
+InterviewOS supports two deployment modes: a resource-efficient public demonstration hosted on Railway and a full local AI-powered installation using Ollama.
+
+### Local vs Cloud Feature Comparison
+
+| Feature | Full Local Version | Public Cloud Demo |
+|---|---|---|
+| User authentication | Available | Available |
+| MongoDB persistence | Available | Available |
+| PDF and DOCX resume processing | Supported | Supported |
+| Interview preparation reports | AI-enhanced | Rule-based |
+| Keyword coverage analysis | Available | Available |
+| Technical and behavioral questions | AI and rule-based | Rule-based |
+| Contextual AI generation | Enabled | Disabled |
+| Qwen2.5 3B inference | Enabled | Disabled |
+| Adaptive interview practice | AI-enabled | Rule-based fallback |
+| Semantic text embeddings | Enabled | Disabled |
+| Research retrieval | Hybrid semantic and lexical | Lexical |
+| Learning analytics | Available | Available |
+| Personalized learning roadmaps | AI-enhanced | Rule-based |
+| Recruiter workspace | AI and rule-based | Rule-based |
+| Interview kit generation | Available | Available |
+| Database readiness endpoint | Available | Available |
+
+Feature availability reflects the configured deployment modes. Complete cloud regression testing remains pending.
+
+### Public Cloud Deployment
+
+The public application is hosted on Railway using a multi-stage Docker build, with MongoDB Atlas providing persistent database storage.
+
+The deployed application operates with the following configuration:
+
+```env
+NODE_ENV=production
+AI_MODE=rules
+RESEARCH_EMBEDDINGS=false
+```
+
+The cloud demonstration provides the core interview preparation workflow, authentication, practice tools, learning analytics and recruiter functionality.
+
+Due to the memory and infrastructure constraints of the current hosting environment, live LLM inference and semantic embeddings are disabled.
+
+Reports generated in the public demonstration use deterministic application logic rather than generative AI.
+
+### Full Local AI Deployment
+
+The full AI-powered application runs locally using Docker and a private Ollama inference service.
+
+```env
+AI_MODE=ollama
+OLLAMA_URL=http://interview-llm:11434
+OLLAMA_MODEL=qwen2.5:3b
+RESEARCH_EMBEDDINGS=true
+OLLAMA_EMBED_MODEL=nomic-embed-text
+```
+
+The full local installation supports:
+
+- Contextual interview question generation
+- AI-powered preparation report enrichment
+- Adaptive interview follow-up questions
+- Context-aware interview feedback
+- Hybrid retrieval-augmented generation
+- Semantic similarity using text embeddings
+- AI-assisted recruiter interview kit generation
+
+The local inference engine does not require a paid external LLM API. MongoDB Atlas connectivity requires internet access.
+
+### Engineering Experiments and Trade-offs
+
+Several inference architectures were evaluated before selecting the current deployment strategy.
+
+| Approach | Experimental Result |
+|---|---|
+| Local Qwen2.5 3B | Successful inference |
+| Qwen2.5 0.5B under 1 GiB memory restriction | Successful inference but insufficient answer quality |
+| Browser-based WebLLM 3B | Initial inference successful but subsequent initialization failures |
+| Browser-based smaller model | Initialization unsuccessful |
+| Cloud rule-based engine | Operational |
+
+The lightweight model exhibited technical inaccuracies, repeated content and inconsistent structured output.
+
+Browser-based inference was also evaluated using WebGPU, but repeated model initialization and GPU compatibility failures prevented reliable integration.
+
+The current architecture prioritizes application stability, transparent fallback behavior and output quality rather than deploying an unreliable inference engine.
+
+### Deployment Reliability
+
+The backend implements:
+
+- Database-first application startup
+- Bounded MongoDB connection retries
+- Exponential retry backoff
+- Database readiness validation
+- HTTP 503 responses when the database is unavailable
+- Dedicated `/health` endpoint
+
+### Known Limitations
+
+- Live generative AI is currently available only in the local installation.
+- Cloud semantic embeddings are disabled.
+- AI-generated answers may contain inaccuracies and should be reviewed.
+- Public demo availability depends on hosting resource limits and trial availability.
+- Dynamic cloud outbound IP addresses may require MongoDB Atlas network access updates.
+- Full production-grade scalability and regression testing remain future work.
+
+Please use fictional or redacted candidate information when evaluating the public demonstration.
+
+---
+
 ## Table of Contents
 
 - [Overview](#overview)
@@ -745,7 +867,7 @@ production security testing remain necessary before public deployment.
 - AI-generated content may contain inaccurate information.
 - Skill coverage is not a validated hiring suitability score.
 - The platform does not provide automated hiring decisions.
-- Public cloud deployment is not yet completed.
+- Public cloud demo operates in rule-based mode; hosted LLM inference is pending.
 
 ---
 
